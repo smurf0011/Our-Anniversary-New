@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Years, Written in Stars ❤</title>
+<meta name="description" content="A little surprise, two years in the making.">
+
+<!-- Fonts: Fraunces (display, romantic soft-serif) + Manrope (body/UI) + Caveat (handwritten accents) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="locked">
+
+<!-- EDIT ME: change these lines to personalize the site -->
+<script>
+  const HER_NAME = "My Love";          // shown in the hero + ending
+  const ANNIVERSARY_START = "2024-07-15"; // day one — the live counter is built from this
+
+  // The unlock gate — she has to answer this with a real, complete sentence before the site opens.
+  const UNLOCK_QUESTION = "What do you love most about our relationship?";
+  const UNLOCK_INSTRUCTION = "Answer in a complete sentence (more than 5 words) to unlock.";
+  const UNLOCK_MIN_WORDS = 5;
+</script>
+
+<!-- ============ UNLOCK GATE ============ -->
+<div id="unlockGate">
+  <div class="unlock-box">
+    <div class="unlock-heart"><i class="fa-solid fa-lock"></i></div>
+    <p class="eyebrow">before we begin</p>
+    <h2 id="unlockQuestion">What do you love most about our relationship?</h2>
+    <p class="unlock-hint" id="unlockHintText">Answer in a complete sentence (more than 5 words) to unlock.</p>
+    <form id="unlockForm" autocomplete="off">
+      <input type="text" id="unlockInput" placeholder="Type your answer in a full sentence…" aria-label="Your answer">
+      <button type="submit">Unlock our story <i class="fa-solid fa-heart"></i></button>
+    </form>
+    <p id="unlockFeedback" aria-live="polite"></p>
+  </div>
+</div>
+
+<div id="preloader"><div class="pre-heart">❤</div><p>opening our story…</p></div>
+
+<div id="progressBar"></div>
+
+<nav id="dotNav" aria-hidden="true">
+  <a href="#hero" data-label="Start"></a>
+  <a href="#constellation" data-label="Our Journey"></a>
+  <a href="#scrapbook" data-label="Scrapbook"></a>
+  <a href="#letters" data-label="Letters"></a>
+  <a href="#appreciation" data-label="Little Things"></a>
+  <a href="#quiz" data-label="Guess Our Memory"></a>
+  <a href="#jar" data-label="Why I Love You"></a>
+  <a href="#gift" data-label="A Gift"></a>
+  <a href="#play" data-label="Play"></a>
+  <a href="#bucket" data-label="Still To Come"></a>
+  <a href="#puzzle" data-label="One More Piece"></a>
+  <a href="#finale" data-label="Finale"></a>
+</nav>
+
+<div class="controls">
+  <button id="themeToggle" title="Toggle day / night" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+  <button id="musicBtn" title="Play our song" aria-label="Toggle music"><i class="fa-solid fa-music"></i></button>
+  <input type="range" id="volume" min="0" max="1" step="0.05" value="0.5" aria-label="Volume">
+</div>
+
+<button id="topBtn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+<div class="cursorGlow" id="cursorGlow"></div>
+
+<audio id="bgMusic" loop>
+  <source src="music/perfect.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ============ HERO ============ -->
+<section id="hero" class="night">
+  <canvas id="starfield"></canvas>
+  <div class="moon"></div>
+  <div id="floatingHearts"></div>
+
+  <span class="hidden-heart" style="top:26px; left:22px;" tabindex="0" role="button" aria-label="A hidden note">❤
+    <span class="heart-note">You found one. This whole site is just me trying to say "you" in as many ways as I can.</span>
+  </span>
+
+  <div class="hero-inner">
+    <p class="eyebrow fade-in">for <span id="herNameSlot">My Love</span></p>
+    <h1 class="fade-in delay-1">Two Years,<br>Written in Stars</h1>
+    <p class="hero-sub fade-in delay-2" id="typedLine"></p>
+
+    <div class="counter fade-in delay-3" id="liveCounter" aria-label="time together">
+      <div class="counter-cell"><span id="cY">0</span><small>years</small></div>
+      <div class="counter-cell"><span id="cM">0</span><small>months</small></div>
+      <div class="counter-cell"><span id="cD">0</span><small>days</small></div>
+      <div class="counter-cell"><span id="cH">0</span><small>hrs</small></div>
+      <div class="counter-cell"><span id="cMin">0</span><small>min</small></div>
+      <div class="counter-cell"><span id="cS">0</span><small>sec</small></div>
+    </div>
+
+    <a href="#constellation" class="btn-primary fade-in delay-4">
+      Walk through our story <i class="fa-solid fa-arrow-down"></i>
+    </a>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- ============ CONSTELLATION TIMELINE (signature section) ============ -->
+<section id="constellation" class="night">
+  <div class="section-head">
+    <p class="eyebrow">chapter one</p>
+    <h2>Our Constellation</h2>
+    <p class="section-sub">Every memory we made became a star. Together, they draw this shape.</p>
+  </div>
+
+  <div class="constellation-wrap">
+    <svg id="constellationLine" viewBox="0 0 100 900" preserveAspectRatio="none">
+      <path id="constellationPath" d="M50,20 C 20,150 80,220 50,320 C 20,420 80,520 50,620 C 30,700 60,780 50,860" />
+    </svg>
+
+    <div class="star-stop" style="--pos:20">
+      <div class="star-dot"></div>
+      <div class="star-card">
+        <span class="star-index">Memory 01</span>
+        <div class="star-media"><img src="media/photo1.jpg" alt="The day we met" loading="lazy"></div>
+        <h3>The Day We Met</h3>
+        <small>November, 2023</small>
+        <p>Well, babe , I couldnt get a picture closer to the times we met, so i used this one. I was very shy to walk up to you to ask fot your name,if i knew youd be so special to me as of then,i would have probably waled up to you,but with time,we got to know each other,and well,we started something special together.</p>
+      </div>
+    </div>
+
+    <div class="star-stop right" style="--pos:320">
+      <div class="star-dot"></div>
+      <div class="star-card">
+        <span class="star-index">Memory 02</span>
+        <div class="star-media"><video src="media/first date.MP4" muted autoplay loop playsinline preload="metadata"></video></div>
+        <h3>Our First Date</h3>
+        <small>18th, August 2025</small>
+        <p>Even though we havent actually gone on an actual date before,but this day remains forever special in my heart ..I would call it a suya date😂😂, cause i actually suprised you with suya ..so lets call it suya date😂😂 ..but it still something we hold on to as a memory being with each other.We will definately go for a proper date this coming year babe.And bills on me this time 😂😂babe..im not allowing you to pay😂😂.  iloveyousomuch💕</p>
+      </div>
+    </div>
+
+    <div class="star-stop" style="--pos:620">
+      <div class="star-dot"></div>
+      <div class="star-card">
+        <span class="star-index">Memory 03</span>
+         <div class="star-media"><video src="media/videocall.MP4" muted autoplay loop playsinline preload="metadata"></video></div>
+        <h3>Random video call</h3>
+        <small>Most cutest</small>
+        <p>Well....On this special day i remeber you just got some set of vlothes and shoes,and you wanted to show me the clothes, then you decided wear and show me everything on the call,imsure you didnt know iu was screen recording.But to be honest i fell in love with you more that day.That memory forever in my heart💕.I was just smiling that day 😂😂 </p>
+      </div>
+    </div>
+
+    <div class="star-stop right final" style="--pos:860">
+      <div class="star-dot big"></div>
+      <div class="star-card">
+        <span class="star-index">Memory 04</span>
+        <div class="star-media"><img src="media/IMG_1879.JPEG" alt="The day we met" loading="lazy"></div>
+        <h3>>Our first actual picture together</h3>
+        <p>I remenber we actually forced this picture.We were so tired😂😂But we were like we must snap picture today o😂😂. </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCRAPBOOK ============ -->
+<section id="scrapbook" class="day">
+  <div class="section-head">
+    <p class="eyebrow">chapter two</p>
+    <h2>Our Scrapbook</h2>
+    <p class="section-sub">Photos and little videos, kept exactly as they happened.</p>
+  </div>
+
+  <span class="hidden-heart" style="top:10px; right:22px;" tabindex="0" role="button" aria-label="A hidden note">❤
+    <span class="heart-note">Another one. My favorite photo in here is one you don't even know I love.</span>
+  </span>
+
+  <div class="scrap-grid">
+    <div class="scrap-tile" data-type="image" data-src="media/photo1.jpg">
+      <img src="media/photo1.jpg" alt="Memory" loading="lazy">
+    </div>
+    <div class="scrap-tile" data-type="video" data-src="media/memory1.mp4">
+      <video src="media/memory1.mp4" muted loop playsinline preload="metadata"></video>
+      <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+    </div>
+    <div class="scrap-tile" data-type="image" data-src="media/photo2.jpg">
+      <img src="media/photo2.jpg" alt="Memory" loading="lazy">
+    </div>
+    <div class="scrap-tile" data-type="video" data-src="media/gift-for-her.mp4">
+      <video src="media/gift-for-her.mp4" muted loop playsinline preload="metadata"></video>
+      <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+    </div>
+    <div class="scrap-tile" data-type="video" data-src="media/memory2.mp4">
+      <video src="media/memory2.mp4" muted loop playsinline preload="metadata"></video>
+      <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+    </div>
+    <div class="scrap-tile" data-type="video" data-src="media/gift-for-me.mp4">
+      <video src="media/ee79ea6f00ad4dd48cf76cd59813d010.MP4" muted loop playsinline preload="metadata"></video>
+      <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+    </div>
+  </div>
+</section>
+
+<div id="lightbox">
+  <span id="closeLightbox"><i class="fa-solid fa-xmark"></i></span>
+  <img id="lightboxImage" alt="">
+  <video id="lightboxVideo" controls playsinline></video>
+</div>
+
+<!-- ============ LETTERS ============ -->
+<section id="letters" class="night">
+  <div class="section-head">
+    <p class="eyebrow">chapter three</p>
+    <h2>Open When…</h2>
+    <p class="section-sub">Some words, sealed for whenever you need them.</p>
+  </div>
+
+  <span class="hidden-heart" style="bottom:14px; left:18px;" tabindex="0" role="button" aria-label="A hidden note">❤
+    <span class="heart-note">A secret one: you're the only person I've ever wanted to write letters to.</span>
+  </span>
+
+  <div class="letters-grid">
+    <div class="letter-card" tabindex="0" role="button" aria-label="Open letter: Open When You're Smiling">
+      <div class="envelope" data-title="Open When You're Smiling 😊" data-text="I hope whatever made you smile today reminds you how beautiful your happiness is. Never lose that smile — it's one of my favorite things about you.">
+        <div class="seal">✉</div>
+        <div class="front"><span>Open When You're Smiling</span></div>
+      </div>
+    </div>
+
+    <div class="letter-card" tabindex="0" role="button" aria-label="Open letter: Open When Life Gets Hard">
+      <div class="envelope" data-title="Open When Life Gets Hard 🌧" data-text="I know life won't always be easy. When it isn't, I hope you remember how strong you really are — and that you never have to carry it alone.">
+        <div class="seal">✉</div>
+        <div class="front"><span>Open When Life Gets Hard</span></div>
+      </div>
+    </div>
+
+    <div class="letter-card" tabindex="0" role="button" aria-label="Open letter: Open On Our Anniversary">
+      <div class="envelope" data-title="Open On Our Anniversary ❤" data-text="No matter where life takes us, I'll always treasure the two years we've shared. Here's to every year still ahead of us. Happy anniversary.">
+        <div class="seal">✉</div>
+        <div class="front"><span>Open On Our Anniversary</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Letter pop-out modal -->
+<div id="letterModal">
+  <div id="letterModalCard">
+    <span id="closeLetterModal" tabindex="0" role="button" aria-label="Close letter"><i class="fa-solid fa-xmark"></i></span>
+    <div class="letter-modal-seal">✉</div>
+    <h3 id="letterModalTitle"></h3>
+    <p id="letterModalText"></p>
+  </div>
+</div>
+
+<!-- ============ APPRECIATION ============ -->
+<section id="appreciation" class="day">
+  <div class="section-head">
+    <p class="eyebrow">chapter four</p>
+    <h2>Little Things I Love</h2>
+    <p class="section-sub">Tap or hover each card.</p>
+  </div>
+
+  <div class="flip-grid">
+    <div class="flip-card" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front">😊</div>
+        <div class="flip-back">Your laugh could brighten even an ordinary day.</div>
+      </div>
+    </div>
+    <div class="flip-card" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front">🌸</div>
+        <div class="flip-back">Your kindness always stands out to me, even in the small things.</div>
+      </div>
+    </div>
+    <div class="flip-card" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front">💌</div>
+        <div class="flip-back">The way you check in on me, just because.</div>
+      </div>
+    </div>
+    <div class="flip-card" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front">🎶</div>
+        <div class="flip-back">Every song that now reminds me only of you.</div>
+      </div>
+    </div>
+    <div class="flip-card" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front">🫶</div>
+        <div class="flip-back">How safe and known I feel, just being around you.</div>
+      </div>
+    </div>
+    <div class="flip-card" tabindex="0">
+      <div class="flip-inner">
+        <div class="flip-front">💖</div>
+        <div class="flip-back">Thank you for the memories we'll always have — and the ones still ahead.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUESS THE MEMORY QUIZ ============ -->
+<section id="quiz" class="night">
+  <div class="section-head1">
+    <p class="eyebrow">chapter five</p>
+    <h2>Guess Our Memory</h2>
+    <p class="section-sub">Let's see how well you remember our story. There are no wrong answers here — only sweet ones.</p>
+  </div>
+
+  <div id="quizWrap">
+    <div class="quiz-progress">Question <span id="quizStep">1</span> of <span id="quizTotal">4</span></div>
+    <h3 id="quizQuestionText"></h3>
+    <div id="quizOptions"></div>
+  </div>
+
+  <div id="quizResult">
+    <div class="quiz-result-heart">❤</div>
+    <h3 id="quizResultTitle"></h3>
+    <p id="quizResultText"></p>
+    <button id="quizReplay">Play again <i class="fa-solid fa-rotate-right"></i></button>
+  </div>
+</section>
+
+<!-- ============ WHY I LOVE YOU JAR ============ -->
+<section id="jar" class="day">
+  <div class="section-head">
+    <p class="eyebrow">chapter six</p>
+    <h2>Why I Love You</h2>
+    <p class="section-sub">Pull one out. Then another, if you like — there's no limit.</p>
+  </div>
+
+  <div class="jar-wrap">
+    <div id="jarVisual">
+      <div class="jar-lid"></div>
+      <div class="jar-glow"></div>
+      <div class="jar-body">
+        <span class="jar-slip s1"></span>
+        <span class="jar-slip s2"></span>
+        <span class="jar-slip s3"></span>
+      </div>
+    </div>
+    <button id="jarPull" class="btn-dark">Pull a reason <i class="fa-solid fa-hand-pointer"></i></button>
+    <div id="jarNotes"></div>
+  </div>
+</section>
+
+<!-- ============ GIFT ============ -->
+<section id="gift" class="night">
+  <div class="section-head">
+    <p class="eyebrow">chapter seven</p>
+    <h2>A Little Surprise</h2>
+    <p class="section-sub">Click the gift.</p>
+  </div>
+
+  <span class="hidden-heart" style="top:18px; right:20px;" tabindex="0" role="button" aria-label="A hidden note">❤
+    <span class="heart-note">You're doing so well at finding these. Just like you're good at finding the good in me.</span>
+  </span>
+
+  <div id="giftBox" tabindex="0" role="button" aria-label="Open gift">
+    <div class="gift-lid"></div>
+    <div class="gift-body">🎁</div>
+    <div class="gift-glow"></div>
+  </div>
+
+  <div id="giftLetter">
+    <h3>Surprise ❤</h3>
+    <p>Happy 2nd Anniversary, <span class="her-name-inline">My Love</span>.</p>
+    <p>No matter where life takes us, thank you for every smile, every conversation, every memory. I hope life always gives you a reason to smile — the way you give me one, every single day.</p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section id="play" class="day">
+  <div class="section-head">
+    <p class="eyebrow">chapter eight</p>
+    <h2>Just for Fun</h2>
+    <p class="section-sub">Two tiny games, one prize.</p>
+  </div>
+
+  <div class="play-grid">
+    <div class="play-card">
+      <h3>Catch the Hearts</h3>
+      <p>Catch 10 hearts before they fall.</p>
+      <div id="gameArea"></div>
+      <div id="score">0 / 10</div>
+    </div>
+
+    <div class="play-card">
+      <h3>Spin for a Surprise</h3>
+      <div class="wheel-wrap">
+        <div id="pointer">▼</div>
+        <div id="wheel"></div>
+      </div>
+      <button id="spin">Spin</button>
+      <p id="result"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STILL TO COME (bucket list) ============ -->
+<section id="bucket" class="night">
+  <div class="section-head">
+    <p class="eyebrow">chapter nine</p>
+    <h2>Still To Come</h2>
+    <p class="section-sub">A few pages we haven't written yet — together. Check them off as we go.</p>
+  </div>
+
+  <!-- EDIT ME: swap these for the things you two actually want to do -->
+  <div class="bucket-page">
+    <span class="washi w1"></span><span class="washi w2"></span>
+    <ul class="bucket-list">
+      <li class="bucket-item"><label><input type="checkbox"><span class="bucket-box"></span><span class="bucket-text">Watch the sunrise somewhere neither of us has been</span></label></li>
+      <li class="bucket-item"><label><input type="checkbox"><span class="bucket-box"></span><span class="bucket-text">Take a trip with no plan, just each other</span></label></li>
+      <li class="bucket-item"><label><input type="checkbox"><span class="bucket-box"></span><span class="bucket-text">Learn to cook one really good meal, together</span></label></li>
+      <li class="bucket-item"><label><input type="checkbox"><span class="bucket-box"></span><span class="bucket-text">Slow dance in the kitchen for no reason at all</span></label></li>
+      <li class="bucket-item"><label><input type="checkbox"><span class="bucket-box"></span><span class="bucket-text">Write each other letters to open in ten years</span></label></li>
+      <li class="bucket-item"><label><input type="checkbox"><span class="bucket-box"></span><span class="bucket-text">Adopt a pet and argue lovingly over its name</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ONE MORE PIECE (puzzle reveal) ============ -->
+<section id="puzzle" class="day">
+  <div class="section-head">
+    <p class="eyebrow">chapter ten</p>
+    <h2>One More Piece</h2>
+    <p class="section-sub">Keep scrolling — it comes together.</p>
+  </div>
+
+  <!-- EDIT ME: swap media/photo2.jpg for your favorite photo of the two of you -->
+  <div id="puzzleWrap">
+    <div class="puzzle-piece" style="--r:0;--c:0;"></div>
+    <div class="puzzle-piece" style="--r:0;--c:1;"></div>
+    <div class="puzzle-piece" style="--r:0;--c:2;"></div>
+    <div class="puzzle-piece" style="--r:1;--c:0;"></div>
+    <div class="puzzle-piece" style="--r:1;--c:1;"></div>
+    <div class="puzzle-piece" style="--r:1;--c:2;"></div>
+    <div class="puzzle-piece" style="--r:2;--c:0;"></div>
+    <div class="puzzle-piece" style="--r:2;--c:1;"></div>
+    <div class="puzzle-piece" style="--r:2;--c:2;"></div>
+  </div>
+  <p id="puzzleCaption">And this is us. Still whole. Still ours.</p>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section id="finale" class="night">
+  <canvas id="fireworksCanvas"></canvas>
+  <div id="fireflies"></div>
+
+  <span class="hidden-heart" style="bottom:20px; right:20px;" tabindex="0" role="button" aria-label="A hidden note">❤
+    <span class="heart-note">Last one. If you found all of these — thank you for always looking closely at me.</span>
+  </span>
+
+  <div class="finale-inner">
+    <p class="eyebrow">the last page (for now)</p>
+    <h1>Happy 2nd Anniversary<span id="herNameSlot2"></span> ❤</h1>
+    <p id="finalLetter"></p>
+    <button id="replay">Relive our story <i class="fa-solid fa-arrow-up"></i></button>
+  </div>
+</section>
+
+<div id="thankModal">
+  <div class="modalBox">
+    <h3>❤ Thank You ❤</h3>
+    <p>Thank you for taking this walk through our story with me. Whatever happens next, these two years will always be a beautiful chapter.</p>
+    <button id="closeModal">Close</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
